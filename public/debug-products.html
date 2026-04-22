@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+<head><title>Debug Products</title></head>
+<body>
+    <h1>Product Links Debug</h1>
+    <div id="output"></div>
+    <div id="products"></div>
+
+    <script>
+        async function debugProducts() {
+            const output = document.getElementById('output');
+            output.innerHTML = '<p>Loading...</p>';
+
+            try {
+                // Fetch products
+                const response = await fetch('/api/products');
+                const data = await response.json();
+                const products = data.products || data;
+
+                output.innerHTML = `
+                    <h2>API Response:</h2>
+                    <p>Total products: ${products.length}</p>
+                    <h3>First 5 Products:</h3>
+                    <ul>
+                        ${products.slice(0, 5).map(p => `
+                            <li>ID: ${p.id}, Name: ${p.name}</li>
+                        `).join('')}
+                    </ul>
+                `;
+
+                // Render products with links
+                const container = document.getElementById('products');
+                container.innerHTML = products.slice(0, 5).map(product => `
+                    <div style="border: 2px solid #ccc; padding: 10px; margin: 10px;">
+                        <h3>${product.name}</h3>
+                        <p>Product ID: ${product.id}</p>
+                        <p>Link: <a href="product-detail.html?id=${product.id}">product-detail.html?id=${product.id}</a></p>
+                        <p>Expected ID in URL: ${product.id}</p>
+                    </div>
+                `).join('');
+
+                // Log to console
+                console.log('Products:', products.map(p => ({id: p.id, name: p.name})));
+
+            } catch (error) {
+                output.innerHTML = `<p style="color: red;">Error: ${error.message}</p>`;
+                console.error('Error:', error);
+            }
+        }
+
+        debugProducts();
+    </script>
+</body>
+</html>

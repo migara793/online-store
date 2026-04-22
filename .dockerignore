@@ -1,0 +1,7 @@
+PROJECT-PLAN.md
+.git
+.gitignore
+README.md
+*.log
+node_modules
+.env

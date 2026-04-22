@@ -1,0 +1,31 @@
+📁 Using JSON file database
+⚠️  Using fallback JSON database (MySQL not available)
+
+============================================================
+🚀 Multi-Vendor Marketplace Server
+============================================================
+
+📡 Server running on port 5000
+📱 Customer Site:  http://localhost:5000
+🔧 Admin Panel:    http://localhost:5000/admin
+🏪 Seller Dashboard: http://localhost:5000/seller
+🔌 API Base:       http://localhost:5000/api
+
+============================================================
+
+✨ Features Enabled:
+   ✓ User Authentication & Profiles
+   ✓ Multi-Vendor System
+   ✓ Product Variations & Images
+   ✓ Reviews & Ratings
+   ✓ Wishlist & Shopping Cart
+   ✓ Buyer-Seller Messaging
+   ✓ Payment Integration (Stripe)
+   ✓ Advanced Search & Filtering
+   ✓ Order Management
+   ✓ Coupon System
+
+============================================================
+
+Error fetching stats: TypeError: Cannot read properties of undefined (reading 'count')
+    at /home/migara/Desktop/online-store/backend/routes/admin.js:209:40

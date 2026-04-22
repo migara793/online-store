@@ -1,0 +1,18 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(curl -s http://localhost:5000/products.html)",
+      "Bash(curl -s http://localhost:5000/index.html)",
+      "Bash(curl -s \"http://localhost:5000/product-detail.html?id=3\")",
+      "Bash(curl -s \"http://localhost:5000/product-detail.html?id=4\")",
+      "Bash(curl -s \"http://localhost:5000/api/products/4\")",
+      "Bash(python3 -m json.tool)",
+      "Bash(python3 -c \"import sys, json; d=json.load(sys.stdin); products=d[''''products'''']; print(''''Products in order:''''); [print(f''''{i}: ID={p[\"\"id\"\"]}, Name={p[\"\"name\"\"]}'''') for i, p in enumerate(products[:5])]\")",
+      "Bash(curl -s \"http://localhost:5000/api/products/5\")",
+      "Bash(python3 -c \"import sys, json; p=json.load(sys.stdin); print(f''''Requested ID: 5, Got ID: {p[\"\"id\"\"]}, Name: {p[\"\"name\"\"]}'''')\")",
+      "Bash(python3 -c \"import sys, json; p=json.load(sys.stdin); print(f''''✅ Product ID 4: {p[\"\"name\"\"]}'''')\")"
+    ],
+    "deny": [],
+    "ask": []
+  }
+}

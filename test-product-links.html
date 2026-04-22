@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Test Product Links</title>
+</head>
+<body>
+    <h1>Testing Product Links</h1>
+    <div id="test-container"></div>
+
+    <script>
+        const API_BASE = '/api';
+
+        async function testProductLinks() {
+            try {
+                const response = await fetch(`${API_BASE}/products`);
+                const data = await response.json();
+                const products = data.products || data;
+
+                console.log('Fetched products:', products.length);
+                console.log('First 3 products:', products.slice(0, 3));
+
+                const container = document.getElementById('test-container');
+                container.innerHTML = products.slice(0, 5).map(product => {
+                    console.log(`Rendering product: ID=${product.id}, Name=${product.name}`);
+                    return `
+                        <div style="border: 1px solid #ccc; padding: 10px; margin: 10px;">
+                            <h3>${product.name}</h3>
+                            <p>ID: ${product.id}</p>
+                            <a href="product-detail.html?id=${product.id}">View Details (ID: ${product.id})</a>
+                        </div>
+                    `;
+                }).join('');
+
+                // Check the actual HTML generated
+                console.log('Generated HTML:', container.innerHTML.substring(0, 500));
+            } catch (error) {
+                console.error('Error:', error);
+                document.getElementById('test-container').innerHTML = `<p>Error: ${error.message}</p>`;
+            }
+        }
+
+        testProductLinks();
+    </script>
+</body>
+</html>

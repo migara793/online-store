@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Product ID Debug</title>
+    <style>
+        body { font-family: Arial; padding: 20px; }
+        .product { border: 2px solid #333; padding: 15px; margin: 10px 0; background: #f5f5f5; }
+        .good { border-color: green; background: #e8f5e9; }
+        .bad { border-color: red; background: #ffebee; }
+        h2 { color: #333; }
+        a { color: blue; text-decoration: underline; padding: 5px 10px; background: white; display: inline-block; margin: 5px 0; }
+    </style>
+</head>
+<body>
+    <h1>🔍 Product Links Debug Check</h1>
+    <div id="status">Loading...</div>
+    <div id="results"></div>
+
+    <script>
+        async function checkProductLinks() {
+            const statusDiv = document.getElementById('status');
+            const resultsDiv = document.getElementById('results');
+
+            try {
+                // Fetch products from API
+                statusDiv.innerHTML = '⏳ Fetching products from API...';
+                const response = await fetch('/api/products');
+                const data = await response.json();
+                const products = data.products || data;
+
+                statusDiv.innerHTML = `✅ Loaded ${products.length} products from API`;
+
+                // Display first 5 products with their links
+                resultsDiv.innerHTML = `
+                    <h2>First 5 Products:</h2>
+                    ${products.slice(0, 5).map((product, index) => {
+                        const expectedLink = `product-detail.html?id=${product.id}`;
+                        return `
+                            <div class="product good">
+                                <h3>Product #${index + 1}: ${product.name}</h3>
+                                <p><strong>Product ID from API:</strong> ${product.id}</p>
+                                <p><strong>Product Name:</strong> ${product.name}</p>
+                                <p><strong>Expected Link:</strong> <code>${expectedLink}</code></p>
+                                <p><strong>Test Link:</strong> <a href="${expectedLink}">Click to view ${product.name}</a></p>
+                                <p><strong>Price:</strong> $${product.price}</p>
+                            </div>
+                        `;
+                    }).join('')}
+
+                    <h2>All Product IDs:</h2>
+                    <p>${products.map(p => `ID: ${p.id} (${p.name})`).join(' | ')}</p>
+
+                    <h2>Console Check:</h2>
+                    <p>Open browser console (F12) to see detailed product data</p>
+                `;
+
+                // Log to console for debugging
+                console.log('=== PRODUCT DEBUG INFO ===');
+                console.log('Total products:', products.length);
+                console.log('Product IDs:', products.map(p => p.id));
+                console.log('First 5 products:', products.slice(0, 5));
+                console.log('Are IDs unique?', new Set(products.map(p => p.id)).size === products.length);
+
+                products.forEach((p, i) => {
+                    console.log(`Product ${i + 1}: ID=${p.id}, Name="${p.name}", Link=product-detail.html?id=${p.id}`);
+                });
+
+            } catch (error) {
+                statusDiv.innerHTML = `❌ Error: ${error.message}`;
+                resultsDiv.innerHTML = `<div class="product bad"><p>Error loading products: ${error}</p></div>`;
+                console.error('Error:', error);
+            }
+        }
+
+        // Run check when page loads
+        checkProductLinks();
+    </script>
+</body>
+</html>

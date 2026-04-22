@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout - Online Store</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-brand">
+                <h1>ShopHub</h1>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="products.html">Products</a></li>
+                <li><a href="cart.html">Cart (<span id="cart-count">0</span>)</a></li>
+                <li><a href="/admin" style="color: #ff6b35;">Admin</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Checkout Section -->
+    <section class="checkout-section">
+        <div class="container">
+            <h2 class="section-title">Checkout</h2>
+
+            <div id="checkout-content" class="checkout-grid">
+                <div class="checkout-form">
+                    <form id="checkout-form">
+                        <h3>Shipping Information</h3>
+
+                        <div class="form-group">
+                            <label for="fullname">Full Name *</label>
+                            <input type="text" id="fullname" name="fullname" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="email">Email Address *</label>
+                            <input type="email" id="email" name="email" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="phone">Phone Number *</label>
+                            <input type="tel" id="phone" name="phone" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="address">Street Address *</label>
+                            <input type="text" id="address" name="address" required>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="city">City *</label>
+                                <input type="text" id="city" name="city" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="state">State/Province *</label>
+                                <input type="text" id="state" name="state" required>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="zip">ZIP/Postal Code *</label>
+                                <input type="text" id="zip" name="zip" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="country">Country *</label>
+                                <input type="text" id="country" name="country" required>
+                            </div>
+                        </div>
+
+                        <h3>Payment Information</h3>
+
+                        <div class="form-group">
+                            <label for="cardname">Name on Card *</label>
+                            <input type="text" id="cardname" name="cardname" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="cardnumber">Card Number *</label>
+                            <input type="text" id="cardnumber" name="cardnumber" placeholder="1234 5678 9012 3456" required>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="expiry">Expiry Date *</label>
+                                <input type="text" id="expiry" name="expiry" placeholder="MM/YY" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="cvv">CVV *</label>
+                                <input type="text" id="cvv" name="cvv" placeholder="123" required>
+                            </div>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary btn-large">Place Order</button>
+                    </form>
+                </div>
+
+                <div class="order-summary-checkout">
+                    <h3>Order Summary</h3>
+                    <div id="checkout-items">
+                        <!-- Order items will be loaded here -->
+                    </div>
+                    <div class="summary-totals">
+                        <div class="summary-row">
+                            <span>Subtotal:</span>
+                            <span id="subtotal">$0.00</span>
+                        </div>
+                        <div class="summary-row">
+                            <span>Shipping:</span>
+                            <span id="shipping">$0.00</span>
+                        </div>
+                        <div class="summary-row summary-total">
+                            <span>Total:</span>
+                            <span id="total">$0.00</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="empty-cart-checkout" class="empty-cart" style="display: none;">
+                <p>Your cart is empty. Add some products before checkout.</p>
+                <a href="products.html" class="btn btn-primary">Browse Products</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2026 ShopHub. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="js/products.js"></script>
+    <script src="js/cart.js"></script>
+    <script>
+        async function displayCheckout() {
+            const cart = getCart();
+            const checkoutContent = document.getElementById('checkout-content');
+            const emptyCartCheckout = document.getElementById('empty-cart-checkout');
+
+            if (cart.length === 0) {
+                checkoutContent.style.display = 'none';
+                emptyCartCheckout.style.display = 'block';
+                return;
+            }
+
+            checkoutContent.style.display = 'grid';
+            emptyCartCheckout.style.display = 'none';
+
+            // Show loading message
+            document.getElementById('checkout-items').innerHTML = '<p style="text-align: center; padding: 1rem;">Loading order summary...</p>';
+
+            // Fetch products from API
+            const allProducts = await fetchProducts();
+
+            // Group cart items by product ID and count quantities
+            const cartItems = {};
+            cart.forEach(productId => {
+                if (cartItems[productId]) {
+                    cartItems[productId].quantity++;
+                } else {
+                    const product = allProducts.find(p => p.id === productId);
+                    if (product) {
+                        cartItems[productId] = {
+                            product: product,
+                            quantity: 1
+                        };
+                    }
+                }
+            });
+
+            // Calculate total
+            let subtotal = 0;
+            Object.values(cartItems).forEach(item => {
+                subtotal += parseFloat(item.product.price) * item.quantity;
+            });
+
+            const shipping = subtotal > 50 ? 0 : 9.99;
+            const total = subtotal + shipping;
+
+            // Display items
+            document.getElementById('checkout-items').innerHTML = Object.keys(cartItems).map(productId => {
+                const item = cartItems[productId];
+                return `
+                    <div class="checkout-item">
+                        <span>${item.product.name} x ${item.quantity}</span>
+                        <span>$${(parseFloat(item.product.price) * item.quantity).toFixed(2)}</span>
+                    </div>
+                `;
+            }).join('');
+
+            // Display totals
+            document.getElementById('subtotal').textContent = `$${subtotal.toFixed(2)}`;
+            document.getElementById('shipping').textContent = `$${shipping.toFixed(2)}`;
+            document.getElementById('total').textContent = `$${total.toFixed(2)}`;
+        }
+
+        // Handle form submission
+        document.getElementById('checkout-form').addEventListener('submit', async function(e) {
+            e.preventDefault();
+
+            // Basic validation
+            const form = e.target;
+            if (!form.checkValidity()) {
+                alert('Please fill in all required fields.');
+                return;
+            }
+
+            // Get form data
+            const cart = getCart();
+            const cartItems = {};
+
+            // Build cart items with quantities
+            for (const productId of cart) {
+                if (cartItems[productId]) {
+                    cartItems[productId].quantity++;
+                } else {
+                    const product = await getProductById(productId);
+                    if (product) {
+                        cartItems[productId] = {
+                            product: product,
+                            quantity: 1
+                        };
+                    }
+                }
+            }
+
+            // Calculate totals
+            let subtotal = 0;
+            const items = Object.values(cartItems).map(item => {
+                const itemSubtotal = parseFloat(item.product.price) * item.quantity;
+                subtotal += itemSubtotal;
+                return {
+                    product_id: item.product.id,
+                    product_name: item.product.name,
+                    product_price: parseFloat(item.product.price),
+                    quantity: item.quantity,
+                    subtotal: itemSubtotal
+                };
+            });
+
+            const shipping = subtotal > 50 ? 0 : 9.99;
+            const total = subtotal + shipping;
+
+            // Build order data
+            const orderData = {
+                fullname: document.getElementById('fullname').value,
+                email: document.getElementById('email').value,
+                phone: document.getElementById('phone').value,
+                address: document.getElementById('address').value,
+                city: document.getElementById('city').value,
+                state: document.getElementById('state').value,
+                zip: document.getElementById('zip').value,
+                country: document.getElementById('country').value,
+                items: items,
+                subtotal: subtotal,
+                shipping: shipping,
+                total: total
+            };
+
+            // Submit order to API
+            try {
+                const response = await fetch('/api/orders', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(orderData)
+                });
+
+                if (response.ok) {
+                    const result = await response.json();
+                    alert('Order placed successfully! Order ID: ' + result.orderId + '\nThank you for your purchase.');
+
+                    // Clear cart
+                    localStorage.removeItem('cart');
+                    updateCartCount();
+
+                    // Redirect to home
+                    window.location.href = 'index.html';
+                } else {
+                    const error = await response.json();
+                    alert('Error placing order: ' + (error.error || 'Unknown error'));
+                }
+            } catch (error) {
+                console.error('Error:', error);
+                alert('Error placing order. Please try again.');
+            }
+        });
+
+        // Display checkout on page load
+        document.addEventListener('DOMContentLoaded', async () => {
+            await displayCheckout();
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,197 @@
+{
+  "products": [
+    {
+      "id": 2,
+      "name": "Smartphone Pro",
+      "description": "Latest flagship smartphone with advanced camera system and 5G connectivity.",
+      "price": 899.99,
+      "category": "electronics",
+      "image": "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=500&q=80",
+      "stock": 39,
+      "updated_at": "2026-04-22T09:29:10.963Z"
+    },
+    {
+      "id": 3,
+      "name": "Laptop Ultra",
+      "description": "Powerful ultrabook with 16GB RAM, 512GB SSD, and stunning display.",
+      "price": 1299.99,
+      "category": "electronics",
+      "image": "https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=500&q=80",
+      "stock": 20
+    },
+    {
+      "id": 4,
+      "name": "Smart Watch",
+      "description": "Fitness tracking smartwatch with heart rate monitor and GPS.",
+      "price": 299.99,
+      "category": "electronics",
+      "image": "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=500&q=80",
+      "stock": 40
+    },
+    {
+      "id": 5,
+      "name": "Wireless Earbuds",
+      "description": "Compact true wireless earbuds with active noise cancellation.",
+      "price": 149.99,
+      "category": "electronics",
+      "image": "https://images.unsplash.com/photo-1590658268037-6bf12165a8df?w=500&q=80",
+      "stock": 60
+    },
+    {
+      "id": 6,
+      "name": "Classic White Sneakers",
+      "description": "Comfortable and stylish white leather sneakers for everyday wear.",
+      "price": 79.99,
+      "category": "fashion",
+      "image": "https://images.unsplash.com/photo-1549298916-b41d501d3772?w=500&q=80",
+      "stock": 100
+    },
+    {
+      "id": 7,
+      "name": "Denim Jacket",
+      "description": "Vintage-style denim jacket with comfortable fit and durable material.",
+      "price": 89.99,
+      "category": "fashion",
+      "image": "https://images.unsplash.com/photo-1551028719-00167b16eac5?w=500&q=80",
+      "stock": 75
+    },
+    {
+      "id": 8,
+      "name": "Cotton T-Shirt Pack",
+      "description": "Pack of 3 premium cotton t-shirts in assorted colors.",
+      "price": 34.99,
+      "category": "fashion",
+      "image": "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=500&q=80",
+      "stock": 150
+    },
+    {
+      "id": 9,
+      "name": "Designer Sunglasses",
+      "description": "Polarized sunglasses with UV protection and modern design.",
+      "price": 129.99,
+      "category": "fashion",
+      "image": "https://images.unsplash.com/photo-1572635196237-14b3f281503f?w=500&q=80",
+      "stock": 80
+    },
+    {
+      "id": 10,
+      "name": "Leather Backpack",
+      "description": "Genuine leather backpack with laptop compartment and multiple pockets.",
+      "price": 149.99,
+      "category": "fashion",
+      "image": "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=500&q=80",
+      "stock": 45
+    },
+    {
+      "id": 11,
+      "name": "Coffee Maker",
+      "description": "Programmable coffee maker with thermal carafe and auto-brew feature.",
+      "price": 79.99,
+      "category": "home",
+      "image": "https://images.unsplash.com/photo-1517668808822-9ebb02f2a0e6?w=500&q=80",
+      "stock": 90
+    },
+    {
+      "id": 12,
+      "name": "Desk Lamp",
+      "description": "Modern LED desk lamp with adjustable brightness and USB charging port.",
+      "price": 39.99,
+      "category": "home",
+      "image": "https://images.unsplash.com/photo-1507473885765-e6ed057f782c?w=500&q=80",
+      "stock": 120
+    },
+    {
+      "id": 13,
+      "name": "Throw Blanket",
+      "description": "Soft and cozy throw blanket made from premium microfiber material.",
+      "price": 29.99,
+      "category": "home",
+      "image": "https://images.unsplash.com/photo-1584100936595-c0654b55a2e2?w=500&q=80",
+      "stock": 200
+    },
+    {
+      "id": 14,
+      "name": "Wall Clock",
+      "description": "Minimalist wall clock with silent movement and modern design.",
+      "price": 44.99,
+      "category": "home",
+      "image": "https://images.unsplash.com/photo-1563861826100-9cb868fdbe1c?w=500&q=80",
+      "stock": 85
+    },
+    {
+      "id": 15,
+      "name": "Indoor Plant Set",
+      "description": "Set of 3 easy-care indoor plants with decorative pots.",
+      "price": 54.99,
+      "category": "home",
+      "image": "https://images.unsplash.com/photo-1459156212016-c812468e2115?w=500&q=80",
+      "stock": 65
+    },
+    {
+      "id": 16,
+      "name": "JavaScript Mastery",
+      "description": "Comprehensive guide to modern JavaScript programming and best practices.",
+      "price": 39.99,
+      "category": "books",
+      "image": "https://images.unsplash.com/photo-1532012197267-da84d127e765?w=500&q=80",
+      "stock": 110
+    },
+    {
+      "id": 17,
+      "name": "The Art of Design",
+      "description": "Exploring principles of visual design and creative thinking.",
+      "price": 44.99,
+      "category": "books",
+      "image": "https://images.unsplash.com/photo-1544947950-fa07a98d237f?w=500&q=80",
+      "stock": 95
+    },
+    {
+      "id": 18,
+      "name": "Mindfulness Guide",
+      "description": "Practical guide to meditation and mindful living for beginners.",
+      "price": 24.99,
+      "category": "books",
+      "image": "https://images.unsplash.com/photo-1512820790803-83ca734da794?w=500&q=80",
+      "stock": 130
+    },
+    {
+      "id": 19,
+      "name": "Cooking Essentials",
+      "description": "Master the fundamentals of cooking with easy-to-follow recipes.",
+      "price": 34.99,
+      "category": "books",
+      "image": "https://images.unsplash.com/photo-1543002588-bfa74002ed7e?w=500&q=80",
+      "stock": 105
+    },
+    {
+      "id": 20,
+      "name": "Travel Photography",
+      "description": "Capture stunning travel moments with professional photography techniques.",
+      "price": 49.99,
+      "category": "books",
+      "image": "https://images.unsplash.com/photo-1495446815901-a7297e633e8d?w=500&q=80",
+      "stock": 70
+    },
+    {
+      "id": 20,
+      "name": "Wireless Headphones",
+      "description": "NOTHING",
+      "price": 45,
+      "category": "electronics",
+      "image": "https://t4.ftcdn.net/jpg/05/53/85/77/360_F_553857799_Xmk36cBKfQr26LVMzzuAnTXufpd2vSme.webp",
+      "stock": 78,
+      "created_at": "2026-04-22T10:09:14.141Z",
+      "updated_at": "2026-04-22T10:09:14.141Z"
+    }
+  ],
+  "orders": [],
+  "customers": [],
+  "adminUsers": [
+    {
+      "id": 1,
+      "username": "admin",
+      "email": "admin@store.com",
+      "password": "$2a$10$vIImoiH0lH4RhANZOQIYPOff5aF7JQOyzfPq1L7LyAHban0d0z8uK"
+    }
+  ]
+}
